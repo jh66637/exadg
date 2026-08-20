@@ -694,11 +694,10 @@ private:
         std::copy_n(u_eval.begin_dof_values(),u_eval.dofs_per_cell,u_0.begin());
         std::fill(rhs_u.begin(),rhs_u.end(),u_0);
 
-        // 2. PICARD ITERATIONS
+        // picard iterations
         for (unsigned int iter = 0; iter < degree; ++iter)
           {
-            // 2. Compute RHS for each time node
-            // A. For each time node, compute the spatial RHS
+            // for each time node, compute the spatial rhs
             for (unsigned int t = 0; t < st_predictor->size(); ++t)
               {
                 // compute spatial integral
@@ -721,8 +720,8 @@ private:
                 minv_u.apply(u_eval.begin_dof_values(), rhs_u[t].begin());
               }
 
-            // 3. Update Predictor nodes: Q = U_n + dt * I * RHS
-            auto p_node=rhs_p;
+            // update predictor nodes: Q = U_n + dt * I * rhs
+              auto p_node=rhs_p;
             auto u_node=rhs_u;
             for (unsigned int l = 0; l < st_predictor->size(); ++l)
               {
